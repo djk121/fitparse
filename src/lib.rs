@@ -777,7 +777,7 @@ pub struct FitMessageUnknownToSdk {
     number: u16,
     header: FitRecordHeader,
     definition_message: Arc<FitDefinitionMessage>,
-    developer_fields: Vec<FitFieldDeveloperData>,
+    pub developer_fields: Vec<FitFieldDeveloperData>,
     unknown_fields: BTreeMap<u8, FitBaseValue>,
     pub raw_bytes: Vec<u8>,
     pub message_name: String,
@@ -1186,6 +1186,21 @@ macro_rules! fit_base_type_decl {
             pub fn new(v: $type) -> $name {
                 $name($name_enum::ValidValue(v))
             }
+
+            /// True if this field holds a real value rather than FIT's
+            /// "invalid" sentinel.
+            pub fn is_valid(&self) -> bool {
+                matches!(self.0, $name_enum::ValidValue(_))
+            }
+
+            /// The underlying value, or `None` if this field was recorded as
+            /// FIT's "invalid" sentinel.
+            pub fn get_ref(&self) -> Option<&$type> {
+                match &self.0 {
+                    $name_enum::InvalidValue => None,
+                    $name_enum::ValidValue(v) => Some(v),
+                }
+            }
         }
 
         impl FitFieldParseable for $name_vec {
@@ -1239,7 +1254,17 @@ macro_rules! fit_base_type_base {
 }
 
 pub trait FitF64Convertible {
+    /// Convert to f64, mapping FIT's "invalid" sentinel to 0.0.
+    ///
+    /// Beware: this makes a field that was recorded as invalid indistinguishable
+    /// from a genuine zero, and callers of `FitFieldAdjustedValue::get_single`
+    /// see the sentinel with scale/offset applied on top (an invalid altitude,
+    /// scale 5 offset 500, reads as -500.0). Prefer `to_f64_opt`.
     fn to_f64(&self) -> f64;
+
+    /// Convert to f64, returning `None` if the value is FIT's "invalid"
+    /// sentinel or is not representable.
+    fn to_f64_opt(&self) -> Option<f64>;
 }
 
 macro_rules! fit_base_type {
@@ -1254,6 +1279,24 @@ macro_rules! fit_base_type {
                         Err(_) => 0.0,
                         Ok(x) => x,
                     },
+                }
+            }
+
+            fn to_f64_opt(&self) -> Option<f64> {
+                match self.0 {
+                    $name_enum::InvalidValue => None,
+                    $name_enum::ValidValue(v) => f64::value_from(v).ok(),
+                }
+            }
+        }
+
+        impl $name {
+            /// The underlying value, or `None` if this field was recorded as
+            /// FIT's "invalid" sentinel.
+            pub fn get(&self) -> Option<$type> {
+                match self.0 {
+                    $name_enum::InvalidValue => None,
+                    $name_enum::ValidValue(v) => Some(v),
                 }
             }
         }
@@ -1396,7 +1439,7 @@ impl fmt::Display for FitString {
 }
 
 #[derive(Debug, PartialEq, Clone)]
-enum FitBaseValue {
+pub enum FitBaseValue {
     Enum(FitEnum),
     EnumVec(FitEnumVec),
     Sint8(FitSint8),
@@ -1504,6 +1547,31 @@ macro_rules! fit_base_parse {
 }
 
 impl FitBaseValue {
+    /// The value as an f64, or `None` if this is a vector/string/byte variant
+    /// or holds FIT's "invalid" sentinel.
+    ///
+    /// Covers the scalar numeric variants, which is what developer fields
+    /// carrying sensor data use in practice.
+    pub fn to_f64_opt(&self) -> Option<f64> {
+        match self {
+            FitBaseValue::Sint8(v) => v.to_f64_opt(),
+            FitBaseValue::Uint8(v) => v.to_f64_opt(),
+            FitBaseValue::Uint8z(v) => v.to_f64_opt(),
+            FitBaseValue::Sint16(v) => v.to_f64_opt(),
+            FitBaseValue::Uint16(v) => v.to_f64_opt(),
+            FitBaseValue::Uint16z(v) => v.to_f64_opt(),
+            FitBaseValue::Sint32(v) => v.to_f64_opt(),
+            FitBaseValue::Uint32(v) => v.to_f64_opt(),
+            FitBaseValue::Uint32z(v) => v.to_f64_opt(),
+            FitBaseValue::Float32(v) => v.to_f64_opt(),
+            FitBaseValue::Sint64(v) => v.to_f64_opt(),
+            FitBaseValue::Uint64(v) => v.to_f64_opt(),
+            FitBaseValue::Uint64z(v) => v.to_f64_opt(),
+            FitBaseValue::Float64(v) => v.to_f64_opt(),
+            _ => None,
+        }
+    }
+
     fn parse<'a>(input: &'a [u8], parse_config: &FitParseConfig) -> Result<FitBaseValue> {
         match parse_config.base_type() {
             FitFieldFitBaseType::Enum => {
@@ -1571,13 +1639,76 @@ impl FitBaseValue {
     }
 }
 
+/// A single developer-defined ("application") field value carried on a message,
+/// paired with the `FieldDescription` message that names and types it.
+///
+/// Devices and Connect IQ apps use these to record data the FIT profile has no
+/// field for -- e.g. a Stryd pod writes `Power`, `Form Power`, `Air Power`,
+/// `Ground Time`, `Vertical Oscillation` and `Leg Spring Stiffness` this way.
 #[derive(Debug, PartialEq, Clone)]
-struct FitFieldDeveloperData {
+pub struct FitFieldDeveloperData {
     field_description: Arc<FitMessageFieldDescription>,
     value: FitBaseValue,
 }
 
 impl FitFieldDeveloperData {
+    /// The field's name, as declared by its `FieldDescription` (e.g. "Power").
+    ///
+    /// Errors if the description carries no name; real files do contain
+    /// developer fields with empty name and unit arrays, so this is not
+    /// hypothetical.
+    pub fn name(&self) -> Result<String> {
+        match self.field_description.field_name.get_vec()?.first() {
+            Some(n) => Ok(n.to_string()),
+            None => Err(errors::developer_field_description_not_found(0)),
+        }
+    }
+
+    /// The field's units, as declared by its `FieldDescription` (e.g. "Watts").
+    ///
+    /// Not all applications declare units; an empty string is normal.
+    pub fn units(&self) -> Result<String> {
+        Ok(self
+            .field_description
+            .units
+            .get_vec()?
+            .first()
+            .map(|u| u.to_string())
+            .unwrap_or_default())
+    }
+
+    /// The index identifying which developer application declared this field.
+    /// Field names are only unique within one application.
+    pub fn developer_data_index(&self) -> Result<u8> {
+        Ok(u8::from(
+            self.field_description.developer_data_index.get_single()?,
+        ))
+    }
+
+    /// The application-assigned field number.
+    pub fn field_definition_number(&self) -> Result<u8> {
+        Ok(u8::from(
+            self.field_description.field_definition_number.get_single()?,
+        ))
+    }
+
+    /// The raw parsed value.
+    pub fn value(&self) -> &FitBaseValue {
+        &self.value
+    }
+
+    /// The `FieldDescription` message declaring this field, for callers needing
+    /// more than the accessors above (scale, offset, native field mapping).
+    pub fn field_description(&self) -> &FitMessageFieldDescription {
+        &self.field_description
+    }
+
+    /// The value as an f64, or `None` if it is non-scalar or was recorded as
+    /// FIT's "invalid" sentinel.
+    pub fn as_f64(&self) -> Option<f64> {
+        self.value.to_f64_opt()
+    }
+
     fn parse<'a>(
         input: &'a [u8],
         field_description: Arc<FitMessageFieldDescription>,
@@ -1860,7 +1991,7 @@ mod tests {
 pub mod fittypes;
 #[macro_use]
 mod fitparsers;
-mod errors;
+pub mod errors;
 pub mod fitfile;
 pub mod fitparsingstate;
 #[macro_use]

@@ -24369,7 +24369,7 @@ impl From<u8> for FitFieldNoFlyTimeMode {
 pub struct FitMessageAadAccelFeatures {
     header: FitRecordHeader,
     definition_message: Arc<FitDefinitionMessage>,
-    developer_fields: Vec<FitFieldDeveloperData>,
+    pub developer_fields: Vec<FitFieldDeveloperData>,
     unknown_fields: BTreeMap<u8, FitBaseValue>,
     pub raw_bytes: Vec<u8>,
     pub subfield_field_numbers: Vec<u8>,
@@ -24624,7 +24624,7 @@ impl FitRecord for FitMessageAadAccelFeatures {
 pub struct FitMessageAccelerometerData {
     header: FitRecordHeader,
     definition_message: Arc<FitDefinitionMessage>,
-    developer_fields: Vec<FitFieldDeveloperData>,
+    pub developer_fields: Vec<FitFieldDeveloperData>,
     unknown_fields: BTreeMap<u8, FitBaseValue>,
     pub raw_bytes: Vec<u8>,
     pub subfield_field_numbers: Vec<u8>,
@@ -24921,7 +24921,7 @@ impl FitRecord for FitMessageAccelerometerData {
 pub struct FitMessageActivity {
     header: FitRecordHeader,
     definition_message: Arc<FitDefinitionMessage>,
-    developer_fields: Vec<FitFieldDeveloperData>,
+    pub developer_fields: Vec<FitFieldDeveloperData>,
     unknown_fields: BTreeMap<u8, FitBaseValue>,
     pub raw_bytes: Vec<u8>,
     pub subfield_field_numbers: Vec<u8>,
@@ -25190,7 +25190,7 @@ impl FitRecord for FitMessageActivity {
 pub struct FitMessageAntChannelId {
     header: FitRecordHeader,
     definition_message: Arc<FitDefinitionMessage>,
-    developer_fields: Vec<FitFieldDeveloperData>,
+    pub developer_fields: Vec<FitFieldDeveloperData>,
     unknown_fields: BTreeMap<u8, FitBaseValue>,
     pub raw_bytes: Vec<u8>,
     pub subfield_field_numbers: Vec<u8>,
@@ -25426,7 +25426,7 @@ impl FitRecord for FitMessageAntChannelId {
 pub struct FitMessageAntRx {
     header: FitRecordHeader,
     definition_message: Arc<FitDefinitionMessage>,
-    developer_fields: Vec<FitFieldDeveloperData>,
+    pub developer_fields: Vec<FitFieldDeveloperData>,
     unknown_fields: BTreeMap<u8, FitBaseValue>,
     pub raw_bytes: Vec<u8>,
     pub subfield_field_numbers: Vec<u8>,
@@ -25681,7 +25681,7 @@ impl FitRecord for FitMessageAntRx {
 pub struct FitMessageAntTx {
     header: FitRecordHeader,
     definition_message: Arc<FitDefinitionMessage>,
-    developer_fields: Vec<FitFieldDeveloperData>,
+    pub developer_fields: Vec<FitFieldDeveloperData>,
     unknown_fields: BTreeMap<u8, FitBaseValue>,
     pub raw_bytes: Vec<u8>,
     pub subfield_field_numbers: Vec<u8>,
@@ -25936,7 +25936,7 @@ impl FitRecord for FitMessageAntTx {
 pub struct FitMessageAviationAttitude {
     header: FitRecordHeader,
     definition_message: Arc<FitDefinitionMessage>,
-    developer_fields: Vec<FitFieldDeveloperData>,
+    pub developer_fields: Vec<FitFieldDeveloperData>,
     unknown_fields: BTreeMap<u8, FitBaseValue>,
     pub raw_bytes: Vec<u8>,
     pub subfield_field_numbers: Vec<u8>,
@@ -26233,7 +26233,7 @@ impl FitRecord for FitMessageAviationAttitude {
 pub struct FitMessageBarometerData {
     header: FitRecordHeader,
     definition_message: Arc<FitDefinitionMessage>,
-    developer_fields: Vec<FitFieldDeveloperData>,
+    pub developer_fields: Vec<FitFieldDeveloperData>,
     unknown_fields: BTreeMap<u8, FitBaseValue>,
     pub raw_bytes: Vec<u8>,
     pub subfield_field_numbers: Vec<u8>,
@@ -26474,7 +26474,7 @@ impl FitRecord for FitMessageBarometerData {
 pub struct FitMessageBeatIntervals {
     header: FitRecordHeader,
     definition_message: Arc<FitDefinitionMessage>,
-    developer_fields: Vec<FitFieldDeveloperData>,
+    pub developer_fields: Vec<FitFieldDeveloperData>,
     unknown_fields: BTreeMap<u8, FitBaseValue>,
     pub raw_bytes: Vec<u8>,
     pub subfield_field_numbers: Vec<u8>,
@@ -26708,7 +26708,7 @@ impl FitRecord for FitMessageBeatIntervals {
 pub struct FitMessageBikeProfile {
     header: FitRecordHeader,
     definition_message: Arc<FitDefinitionMessage>,
-    developer_fields: Vec<FitFieldDeveloperData>,
+    pub developer_fields: Vec<FitFieldDeveloperData>,
     unknown_fields: BTreeMap<u8, FitBaseValue>,
     pub raw_bytes: Vec<u8>,
     pub subfield_field_numbers: Vec<u8>,
@@ -27133,7 +27133,7 @@ impl FitRecord for FitMessageBikeProfile {
 pub struct FitMessageBloodPressure {
     header: FitRecordHeader,
     definition_message: Arc<FitDefinitionMessage>,
-    developer_fields: Vec<FitFieldDeveloperData>,
+    pub developer_fields: Vec<FitFieldDeveloperData>,
     unknown_fields: BTreeMap<u8, FitBaseValue>,
     pub raw_bytes: Vec<u8>,
     pub subfield_field_numbers: Vec<u8>,
@@ -27423,7 +27423,7 @@ impl FitRecord for FitMessageBloodPressure {
 pub struct FitMessageCadenceZone {
     header: FitRecordHeader,
     definition_message: Arc<FitDefinitionMessage>,
-    developer_fields: Vec<FitFieldDeveloperData>,
+    pub developer_fields: Vec<FitFieldDeveloperData>,
     unknown_fields: BTreeMap<u8, FitBaseValue>,
     pub raw_bytes: Vec<u8>,
     pub subfield_field_numbers: Vec<u8>,
@@ -27645,7 +27645,7 @@ impl FitRecord for FitMessageCadenceZone {
 pub struct FitMessageCameraEvent {
     header: FitRecordHeader,
     definition_message: Arc<FitDefinitionMessage>,
-    developer_fields: Vec<FitFieldDeveloperData>,
+    pub developer_fields: Vec<FitFieldDeveloperData>,
     unknown_fields: BTreeMap<u8, FitBaseValue>,
     pub raw_bytes: Vec<u8>,
     pub subfield_field_numbers: Vec<u8>,
@@ -27893,7 +27893,7 @@ impl FitRecord for FitMessageCameraEvent {
 pub struct FitMessageCapabilities {
     header: FitRecordHeader,
     definition_message: Arc<FitDefinitionMessage>,
-    developer_fields: Vec<FitFieldDeveloperData>,
+    pub developer_fields: Vec<FitFieldDeveloperData>,
     unknown_fields: BTreeMap<u8, FitBaseValue>,
     pub raw_bytes: Vec<u8>,
     pub subfield_field_numbers: Vec<u8>,
@@ -28122,7 +28122,7 @@ impl FitRecord for FitMessageCapabilities {
 pub struct FitMessageChronoShotData {
     header: FitRecordHeader,
     definition_message: Arc<FitDefinitionMessage>,
-    developer_fields: Vec<FitFieldDeveloperData>,
+    pub developer_fields: Vec<FitFieldDeveloperData>,
     unknown_fields: BTreeMap<u8, FitBaseValue>,
     pub raw_bytes: Vec<u8>,
     pub subfield_field_numbers: Vec<u8>,
@@ -28356,7 +28356,7 @@ impl FitRecord for FitMessageChronoShotData {
 pub struct FitMessageChronoShotSession {
     header: FitRecordHeader,
     definition_message: Arc<FitDefinitionMessage>,
-    developer_fields: Vec<FitFieldDeveloperData>,
+    pub developer_fields: Vec<FitFieldDeveloperData>,
     unknown_fields: BTreeMap<u8, FitBaseValue>,
     pub raw_bytes: Vec<u8>,
     pub subfield_field_numbers: Vec<u8>,
@@ -28625,7 +28625,7 @@ impl FitRecord for FitMessageChronoShotSession {
 pub struct FitMessageClimbPro {
     header: FitRecordHeader,
     definition_message: Arc<FitDefinitionMessage>,
-    developer_fields: Vec<FitFieldDeveloperData>,
+    pub developer_fields: Vec<FitFieldDeveloperData>,
     unknown_fields: BTreeMap<u8, FitBaseValue>,
     pub raw_bytes: Vec<u8>,
     pub subfield_field_numbers: Vec<u8>,
@@ -28887,7 +28887,7 @@ impl FitRecord for FitMessageClimbPro {
 pub struct FitMessageConnectivity {
     header: FitRecordHeader,
     definition_message: Arc<FitDefinitionMessage>,
-    developer_fields: Vec<FitFieldDeveloperData>,
+    pub developer_fields: Vec<FitFieldDeveloperData>,
     unknown_fields: BTreeMap<u8, FitBaseValue>,
     pub raw_bytes: Vec<u8>,
     pub subfield_field_numbers: Vec<u8>,
@@ -29179,7 +29179,7 @@ impl FitRecord for FitMessageConnectivity {
 pub struct FitMessageCourse {
     header: FitRecordHeader,
     definition_message: Arc<FitDefinitionMessage>,
-    developer_fields: Vec<FitFieldDeveloperData>,
+    pub developer_fields: Vec<FitFieldDeveloperData>,
     unknown_fields: BTreeMap<u8, FitBaseValue>,
     pub raw_bytes: Vec<u8>,
     pub subfield_field_numbers: Vec<u8>,
@@ -29408,7 +29408,7 @@ impl FitRecord for FitMessageCourse {
 pub struct FitMessageCoursePoint {
     header: FitRecordHeader,
     definition_message: Arc<FitDefinitionMessage>,
-    developer_fields: Vec<FitFieldDeveloperData>,
+    pub developer_fields: Vec<FitFieldDeveloperData>,
     unknown_fields: BTreeMap<u8, FitBaseValue>,
     pub raw_bytes: Vec<u8>,
     pub subfield_field_numbers: Vec<u8>,
@@ -29677,7 +29677,7 @@ impl FitRecord for FitMessageCoursePoint {
 pub struct FitMessageDeveloperDataId {
     header: FitRecordHeader,
     definition_message: Arc<FitDefinitionMessage>,
-    developer_fields: Vec<FitFieldDeveloperData>,
+    pub developer_fields: Vec<FitFieldDeveloperData>,
     unknown_fields: BTreeMap<u8, FitBaseValue>,
     pub raw_bytes: Vec<u8>,
     pub subfield_field_numbers: Vec<u8>,
@@ -29913,7 +29913,7 @@ impl FitRecord for FitMessageDeveloperDataId {
 pub struct FitMessageDeviceAuxBatteryInfo {
     header: FitRecordHeader,
     definition_message: Arc<FitDefinitionMessage>,
-    developer_fields: Vec<FitFieldDeveloperData>,
+    pub developer_fields: Vec<FitFieldDeveloperData>,
     unknown_fields: BTreeMap<u8, FitBaseValue>,
     pub raw_bytes: Vec<u8>,
     pub subfield_field_numbers: Vec<u8>,
@@ -30318,7 +30318,7 @@ impl FitMessageDeviceInfoSubfieldProduct {
 pub struct FitMessageDeviceInfo {
     header: FitRecordHeader,
     definition_message: Arc<FitDefinitionMessage>,
-    developer_fields: Vec<FitFieldDeveloperData>,
+    pub developer_fields: Vec<FitFieldDeveloperData>,
     unknown_fields: BTreeMap<u8, FitBaseValue>,
     pub raw_bytes: Vec<u8>,
     pub subfield_field_numbers: Vec<u8>,
@@ -30716,7 +30716,7 @@ impl FitRecord for FitMessageDeviceInfo {
 pub struct FitMessageDeviceSettings {
     header: FitRecordHeader,
     definition_message: Arc<FitDefinitionMessage>,
-    developer_fields: Vec<FitFieldDeveloperData>,
+    pub developer_fields: Vec<FitFieldDeveloperData>,
     unknown_fields: BTreeMap<u8, FitBaseValue>,
     pub raw_bytes: Vec<u8>,
     pub subfield_field_numbers: Vec<u8>,
@@ -31085,7 +31085,7 @@ impl FitRecord for FitMessageDeviceSettings {
 pub struct FitMessageDiveAlarm {
     header: FitRecordHeader,
     definition_message: Arc<FitDefinitionMessage>,
-    developer_fields: Vec<FitFieldDeveloperData>,
+    pub developer_fields: Vec<FitFieldDeveloperData>,
     unknown_fields: BTreeMap<u8, FitBaseValue>,
     pub raw_bytes: Vec<u8>,
     pub subfield_field_numbers: Vec<u8>,
@@ -31377,7 +31377,7 @@ impl FitRecord for FitMessageDiveAlarm {
 pub struct FitMessageDiveApneaAlarm {
     header: FitRecordHeader,
     definition_message: Arc<FitDefinitionMessage>,
-    developer_fields: Vec<FitFieldDeveloperData>,
+    pub developer_fields: Vec<FitFieldDeveloperData>,
     unknown_fields: BTreeMap<u8, FitBaseValue>,
     pub raw_bytes: Vec<u8>,
     pub subfield_field_numbers: Vec<u8>,
@@ -31669,7 +31669,7 @@ impl FitRecord for FitMessageDiveApneaAlarm {
 pub struct FitMessageDiveGas {
     header: FitRecordHeader,
     definition_message: Arc<FitDefinitionMessage>,
-    developer_fields: Vec<FitFieldDeveloperData>,
+    pub developer_fields: Vec<FitFieldDeveloperData>,
     unknown_fields: BTreeMap<u8, FitBaseValue>,
     pub raw_bytes: Vec<u8>,
     pub subfield_field_numbers: Vec<u8>,
@@ -31955,7 +31955,7 @@ impl FitMessageDiveSettingsSubfieldHeartRateSource {
 pub struct FitMessageDiveSettings {
     header: FitRecordHeader,
     definition_message: Arc<FitDefinitionMessage>,
-    developer_fields: Vec<FitFieldDeveloperData>,
+    pub developer_fields: Vec<FitFieldDeveloperData>,
     unknown_fields: BTreeMap<u8, FitBaseValue>,
     pub raw_bytes: Vec<u8>,
     pub subfield_field_numbers: Vec<u8>,
@@ -32455,7 +32455,7 @@ impl FitRecord for FitMessageDiveSettings {
 pub struct FitMessageDiveSummary {
     header: FitRecordHeader,
     definition_message: Arc<FitDefinitionMessage>,
-    developer_fields: Vec<FitFieldDeveloperData>,
+    pub developer_fields: Vec<FitFieldDeveloperData>,
     unknown_fields: BTreeMap<u8, FitBaseValue>,
     pub raw_bytes: Vec<u8>,
     pub subfield_field_numbers: Vec<u8>,
@@ -33180,7 +33180,7 @@ impl FitMessageEventSubfieldStartTimestamp {
 pub struct FitMessageEvent {
     header: FitRecordHeader,
     definition_message: Arc<FitDefinitionMessage>,
-    developer_fields: Vec<FitFieldDeveloperData>,
+    pub developer_fields: Vec<FitFieldDeveloperData>,
     unknown_fields: BTreeMap<u8, FitBaseValue>,
     pub raw_bytes: Vec<u8>,
     pub subfield_field_numbers: Vec<u8>,
@@ -33578,7 +33578,7 @@ impl FitRecord for FitMessageEvent {
 pub struct FitMessageExdDataConceptConfiguration {
     header: FitRecordHeader,
     definition_message: Arc<FitDefinitionMessage>,
-    developer_fields: Vec<FitFieldDeveloperData>,
+    pub developer_fields: Vec<FitFieldDeveloperData>,
     unknown_fields: BTreeMap<u8, FitBaseValue>,
     pub raw_bytes: Vec<u8>,
     pub subfield_field_numbers: Vec<u8>,
@@ -33856,7 +33856,7 @@ impl FitRecord for FitMessageExdDataConceptConfiguration {
 pub struct FitMessageExdDataFieldConfiguration {
     header: FitRecordHeader,
     definition_message: Arc<FitDefinitionMessage>,
-    developer_fields: Vec<FitFieldDeveloperData>,
+    pub developer_fields: Vec<FitFieldDeveloperData>,
     unknown_fields: BTreeMap<u8, FitBaseValue>,
     pub raw_bytes: Vec<u8>,
     pub subfield_field_numbers: Vec<u8>,
@@ -34099,7 +34099,7 @@ impl FitRecord for FitMessageExdDataFieldConfiguration {
 pub struct FitMessageExdScreenConfiguration {
     header: FitRecordHeader,
     definition_message: Arc<FitDefinitionMessage>,
-    developer_fields: Vec<FitFieldDeveloperData>,
+    pub developer_fields: Vec<FitFieldDeveloperData>,
     unknown_fields: BTreeMap<u8, FitBaseValue>,
     pub raw_bytes: Vec<u8>,
     pub subfield_field_numbers: Vec<u8>,
@@ -34328,7 +34328,7 @@ impl FitRecord for FitMessageExdScreenConfiguration {
 pub struct FitMessageExerciseTitle {
     header: FitRecordHeader,
     definition_message: Arc<FitDefinitionMessage>,
-    developer_fields: Vec<FitFieldDeveloperData>,
+    pub developer_fields: Vec<FitFieldDeveloperData>,
     unknown_fields: BTreeMap<u8, FitBaseValue>,
     pub raw_bytes: Vec<u8>,
     pub subfield_field_numbers: Vec<u8>,
@@ -34557,7 +34557,7 @@ impl FitRecord for FitMessageExerciseTitle {
 pub struct FitMessageFieldCapabilities {
     header: FitRecordHeader,
     definition_message: Arc<FitDefinitionMessage>,
-    developer_fields: Vec<FitFieldDeveloperData>,
+    pub developer_fields: Vec<FitFieldDeveloperData>,
     unknown_fields: BTreeMap<u8, FitBaseValue>,
     pub raw_bytes: Vec<u8>,
     pub subfield_field_numbers: Vec<u8>,
@@ -34793,7 +34793,7 @@ impl FitRecord for FitMessageFieldCapabilities {
 pub struct FitMessageFieldDescription {
     header: FitRecordHeader,
     definition_message: Arc<FitDefinitionMessage>,
-    developer_fields: Vec<FitFieldDeveloperData>,
+    pub developer_fields: Vec<FitFieldDeveloperData>,
     unknown_fields: BTreeMap<u8, FitBaseValue>,
     pub raw_bytes: Vec<u8>,
     pub subfield_field_numbers: Vec<u8>,
@@ -35092,7 +35092,7 @@ impl FitRecord for FitMessageFieldDescription {
 pub struct FitMessageFileCapabilities {
     header: FitRecordHeader,
     definition_message: Arc<FitDefinitionMessage>,
-    developer_fields: Vec<FitFieldDeveloperData>,
+    pub developer_fields: Vec<FitFieldDeveloperData>,
     unknown_fields: BTreeMap<u8, FitBaseValue>,
     pub raw_bytes: Vec<u8>,
     pub subfield_field_numbers: Vec<u8>,
@@ -35335,7 +35335,7 @@ impl FitRecord for FitMessageFileCapabilities {
 pub struct FitMessageFileCreator {
     header: FitRecordHeader,
     definition_message: Arc<FitDefinitionMessage>,
-    developer_fields: Vec<FitFieldDeveloperData>,
+    pub developer_fields: Vec<FitFieldDeveloperData>,
     unknown_fields: BTreeMap<u8, FitBaseValue>,
     pub raw_bytes: Vec<u8>,
     pub subfield_field_numbers: Vec<u8>,
@@ -35633,7 +35633,7 @@ impl FitMessageFileIdSubfieldProduct {
 pub struct FitMessageFileId {
     header: FitRecordHeader,
     definition_message: Arc<FitDefinitionMessage>,
-    developer_fields: Vec<FitFieldDeveloperData>,
+    pub developer_fields: Vec<FitFieldDeveloperData>,
     unknown_fields: BTreeMap<u8, FitBaseValue>,
     pub raw_bytes: Vec<u8>,
     pub subfield_field_numbers: Vec<u8>,
@@ -35925,7 +35925,7 @@ impl FitRecord for FitMessageFileId {
 pub struct FitMessageGoal {
     header: FitRecordHeader,
     definition_message: Arc<FitDefinitionMessage>,
-    developer_fields: Vec<FitFieldDeveloperData>,
+    pub developer_fields: Vec<FitFieldDeveloperData>,
     unknown_fields: BTreeMap<u8, FitBaseValue>,
     pub raw_bytes: Vec<u8>,
     pub subfield_field_numbers: Vec<u8>,
@@ -36217,7 +36217,7 @@ impl FitRecord for FitMessageGoal {
 pub struct FitMessageGpsMetadata {
     header: FitRecordHeader,
     definition_message: Arc<FitDefinitionMessage>,
-    developer_fields: Vec<FitFieldDeveloperData>,
+    pub developer_fields: Vec<FitFieldDeveloperData>,
     unknown_fields: BTreeMap<u8, FitBaseValue>,
     pub raw_bytes: Vec<u8>,
     pub subfield_field_numbers: Vec<u8>,
@@ -36493,7 +36493,7 @@ impl FitRecord for FitMessageGpsMetadata {
 pub struct FitMessageGyroscopeData {
     header: FitRecordHeader,
     definition_message: Arc<FitDefinitionMessage>,
-    developer_fields: Vec<FitFieldDeveloperData>,
+    pub developer_fields: Vec<FitFieldDeveloperData>,
     unknown_fields: BTreeMap<u8, FitBaseValue>,
     pub raw_bytes: Vec<u8>,
     pub subfield_field_numbers: Vec<u8>,
@@ -36769,7 +36769,7 @@ impl FitRecord for FitMessageGyroscopeData {
 pub struct FitMessageHr {
     header: FitRecordHeader,
     definition_message: Arc<FitDefinitionMessage>,
-    developer_fields: Vec<FitFieldDeveloperData>,
+    pub developer_fields: Vec<FitFieldDeveloperData>,
     unknown_fields: BTreeMap<u8, FitBaseValue>,
     pub raw_bytes: Vec<u8>,
     pub subfield_field_numbers: Vec<u8>,
@@ -37024,7 +37024,7 @@ impl FitRecord for FitMessageHr {
 pub struct FitMessageHrZone {
     header: FitRecordHeader,
     definition_message: Arc<FitDefinitionMessage>,
-    developer_fields: Vec<FitFieldDeveloperData>,
+    pub developer_fields: Vec<FitFieldDeveloperData>,
     unknown_fields: BTreeMap<u8, FitBaseValue>,
     pub raw_bytes: Vec<u8>,
     pub subfield_field_numbers: Vec<u8>,
@@ -37246,7 +37246,7 @@ impl FitRecord for FitMessageHrZone {
 pub struct FitMessageHrmProfile {
     header: FitRecordHeader,
     definition_message: Arc<FitDefinitionMessage>,
-    developer_fields: Vec<FitFieldDeveloperData>,
+    pub developer_fields: Vec<FitFieldDeveloperData>,
     unknown_fields: BTreeMap<u8, FitBaseValue>,
     pub raw_bytes: Vec<u8>,
     pub subfield_field_numbers: Vec<u8>,
@@ -37482,7 +37482,7 @@ impl FitRecord for FitMessageHrmProfile {
 pub struct FitMessageHrv {
     header: FitRecordHeader,
     definition_message: Arc<FitDefinitionMessage>,
-    developer_fields: Vec<FitFieldDeveloperData>,
+    pub developer_fields: Vec<FitFieldDeveloperData>,
     unknown_fields: BTreeMap<u8, FitBaseValue>,
     pub raw_bytes: Vec<u8>,
     pub subfield_field_numbers: Vec<u8>,
@@ -37690,7 +37690,7 @@ impl FitRecord for FitMessageHrv {
 pub struct FitMessageHrvStatusSummary {
     header: FitRecordHeader,
     definition_message: Arc<FitDefinitionMessage>,
-    developer_fields: Vec<FitFieldDeveloperData>,
+    pub developer_fields: Vec<FitFieldDeveloperData>,
     unknown_fields: BTreeMap<u8, FitBaseValue>,
     pub raw_bytes: Vec<u8>,
     pub subfield_field_numbers: Vec<u8>,
@@ -37959,7 +37959,7 @@ impl FitRecord for FitMessageHrvStatusSummary {
 pub struct FitMessageHrvValue {
     header: FitRecordHeader,
     definition_message: Arc<FitDefinitionMessage>,
-    developer_fields: Vec<FitFieldDeveloperData>,
+    pub developer_fields: Vec<FitFieldDeveloperData>,
     unknown_fields: BTreeMap<u8, FitBaseValue>,
     pub raw_bytes: Vec<u8>,
     pub subfield_field_numbers: Vec<u8>,
@@ -38186,7 +38186,7 @@ impl FitRecord for FitMessageHrvValue {
 pub struct FitMessageHsaAccelerometerData {
     header: FitRecordHeader,
     definition_message: Arc<FitDefinitionMessage>,
-    developer_fields: Vec<FitFieldDeveloperData>,
+    pub developer_fields: Vec<FitFieldDeveloperData>,
     unknown_fields: BTreeMap<u8, FitBaseValue>,
     pub raw_bytes: Vec<u8>,
     pub subfield_field_numbers: Vec<u8>,
@@ -38448,7 +38448,7 @@ impl FitRecord for FitMessageHsaAccelerometerData {
 pub struct FitMessageHsaBodyBatteryData {
     header: FitRecordHeader,
     definition_message: Arc<FitDefinitionMessage>,
-    developer_fields: Vec<FitFieldDeveloperData>,
+    pub developer_fields: Vec<FitFieldDeveloperData>,
     unknown_fields: BTreeMap<u8, FitBaseValue>,
     pub raw_bytes: Vec<u8>,
     pub subfield_field_numbers: Vec<u8>,
@@ -38696,7 +38696,7 @@ impl FitRecord for FitMessageHsaBodyBatteryData {
 pub struct FitMessageHsaConfigurationData {
     header: FitRecordHeader,
     definition_message: Arc<FitDefinitionMessage>,
-    developer_fields: Vec<FitFieldDeveloperData>,
+    pub developer_fields: Vec<FitFieldDeveloperData>,
     unknown_fields: BTreeMap<u8, FitBaseValue>,
     pub raw_bytes: Vec<u8>,
     pub subfield_field_numbers: Vec<u8>,
@@ -38930,7 +38930,7 @@ impl FitRecord for FitMessageHsaConfigurationData {
 pub struct FitMessageHsaEvent {
     header: FitRecordHeader,
     definition_message: Arc<FitDefinitionMessage>,
-    developer_fields: Vec<FitFieldDeveloperData>,
+    pub developer_fields: Vec<FitFieldDeveloperData>,
     unknown_fields: BTreeMap<u8, FitBaseValue>,
     pub raw_bytes: Vec<u8>,
     pub subfield_field_numbers: Vec<u8>,
@@ -39157,7 +39157,7 @@ impl FitRecord for FitMessageHsaEvent {
 pub struct FitMessageHsaGyroscopeData {
     header: FitRecordHeader,
     definition_message: Arc<FitDefinitionMessage>,
-    developer_fields: Vec<FitFieldDeveloperData>,
+    pub developer_fields: Vec<FitFieldDeveloperData>,
     unknown_fields: BTreeMap<u8, FitBaseValue>,
     pub raw_bytes: Vec<u8>,
     pub subfield_field_numbers: Vec<u8>,
@@ -39419,7 +39419,7 @@ impl FitRecord for FitMessageHsaGyroscopeData {
 pub struct FitMessageHsaHeartRateData {
     header: FitRecordHeader,
     definition_message: Arc<FitDefinitionMessage>,
-    developer_fields: Vec<FitFieldDeveloperData>,
+    pub developer_fields: Vec<FitFieldDeveloperData>,
     unknown_fields: BTreeMap<u8, FitBaseValue>,
     pub raw_bytes: Vec<u8>,
     pub subfield_field_numbers: Vec<u8>,
@@ -39660,7 +39660,7 @@ impl FitRecord for FitMessageHsaHeartRateData {
 pub struct FitMessageHsaRespirationData {
     header: FitRecordHeader,
     definition_message: Arc<FitDefinitionMessage>,
-    developer_fields: Vec<FitFieldDeveloperData>,
+    pub developer_fields: Vec<FitFieldDeveloperData>,
     unknown_fields: BTreeMap<u8, FitBaseValue>,
     pub raw_bytes: Vec<u8>,
     pub subfield_field_numbers: Vec<u8>,
@@ -39894,7 +39894,7 @@ impl FitRecord for FitMessageHsaRespirationData {
 pub struct FitMessageHsaSpo2Data {
     header: FitRecordHeader,
     definition_message: Arc<FitDefinitionMessage>,
-    developer_fields: Vec<FitFieldDeveloperData>,
+    pub developer_fields: Vec<FitFieldDeveloperData>,
     unknown_fields: BTreeMap<u8, FitBaseValue>,
     pub raw_bytes: Vec<u8>,
     pub subfield_field_numbers: Vec<u8>,
@@ -40135,7 +40135,7 @@ impl FitRecord for FitMessageHsaSpo2Data {
 pub struct FitMessageHsaStepData {
     header: FitRecordHeader,
     definition_message: Arc<FitDefinitionMessage>,
-    developer_fields: Vec<FitFieldDeveloperData>,
+    pub developer_fields: Vec<FitFieldDeveloperData>,
     unknown_fields: BTreeMap<u8, FitBaseValue>,
     pub raw_bytes: Vec<u8>,
     pub subfield_field_numbers: Vec<u8>,
@@ -40369,7 +40369,7 @@ impl FitRecord for FitMessageHsaStepData {
 pub struct FitMessageHsaStressData {
     header: FitRecordHeader,
     definition_message: Arc<FitDefinitionMessage>,
-    developer_fields: Vec<FitFieldDeveloperData>,
+    pub developer_fields: Vec<FitFieldDeveloperData>,
     unknown_fields: BTreeMap<u8, FitBaseValue>,
     pub raw_bytes: Vec<u8>,
     pub subfield_field_numbers: Vec<u8>,
@@ -40603,7 +40603,7 @@ impl FitRecord for FitMessageHsaStressData {
 pub struct FitMessageHsaWristTemperatureData {
     header: FitRecordHeader,
     definition_message: Arc<FitDefinitionMessage>,
-    developer_fields: Vec<FitFieldDeveloperData>,
+    pub developer_fields: Vec<FitFieldDeveloperData>,
     unknown_fields: BTreeMap<u8, FitBaseValue>,
     pub raw_bytes: Vec<u8>,
     pub subfield_field_numbers: Vec<u8>,
@@ -40837,7 +40837,7 @@ impl FitRecord for FitMessageHsaWristTemperatureData {
 pub struct FitMessageJump {
     header: FitRecordHeader,
     definition_message: Arc<FitDefinitionMessage>,
-    developer_fields: Vec<FitFieldDeveloperData>,
+    pub developer_fields: Vec<FitFieldDeveloperData>,
     unknown_fields: BTreeMap<u8, FitBaseValue>,
     pub raw_bytes: Vec<u8>,
     pub subfield_field_numbers: Vec<u8>,
@@ -41290,7 +41290,7 @@ impl FitMessageLapSubfieldMaxCadence {
 pub struct FitMessageLap {
     header: FitRecordHeader,
     definition_message: Arc<FitDefinitionMessage>,
-    developer_fields: Vec<FitFieldDeveloperData>,
+    pub developer_fields: Vec<FitFieldDeveloperData>,
     unknown_fields: BTreeMap<u8, FitBaseValue>,
     pub raw_bytes: Vec<u8>,
     pub subfield_field_numbers: Vec<u8>,
@@ -42433,7 +42433,7 @@ impl FitRecord for FitMessageLap {
 pub struct FitMessageLength {
     header: FitRecordHeader,
     definition_message: Arc<FitDefinitionMessage>,
-    developer_fields: Vec<FitFieldDeveloperData>,
+    pub developer_fields: Vec<FitFieldDeveloperData>,
     unknown_fields: BTreeMap<u8, FitBaseValue>,
     pub raw_bytes: Vec<u8>,
     pub subfield_field_numbers: Vec<u8>,
@@ -42800,7 +42800,7 @@ impl FitRecord for FitMessageLength {
 pub struct FitMessageMagnetometerData {
     header: FitRecordHeader,
     definition_message: Arc<FitDefinitionMessage>,
-    developer_fields: Vec<FitFieldDeveloperData>,
+    pub developer_fields: Vec<FitFieldDeveloperData>,
     unknown_fields: BTreeMap<u8, FitBaseValue>,
     pub raw_bytes: Vec<u8>,
     pub subfield_field_numbers: Vec<u8>,
@@ -43076,7 +43076,7 @@ impl FitRecord for FitMessageMagnetometerData {
 pub struct FitMessageMaxMetData {
     header: FitRecordHeader,
     definition_message: Arc<FitDefinitionMessage>,
-    developer_fields: Vec<FitFieldDeveloperData>,
+    pub developer_fields: Vec<FitFieldDeveloperData>,
     unknown_fields: BTreeMap<u8, FitBaseValue>,
     pub raw_bytes: Vec<u8>,
     pub subfield_field_numbers: Vec<u8>,
@@ -43333,7 +43333,7 @@ impl FitRecord for FitMessageMaxMetData {
 pub struct FitMessageMemoGlob {
     header: FitRecordHeader,
     definition_message: Arc<FitDefinitionMessage>,
-    developer_fields: Vec<FitFieldDeveloperData>,
+    pub developer_fields: Vec<FitFieldDeveloperData>,
     unknown_fields: BTreeMap<u8, FitBaseValue>,
     pub raw_bytes: Vec<u8>,
     pub subfield_field_numbers: Vec<u8>,
@@ -43638,7 +43638,7 @@ impl FitMessageMesgCapabilitiesSubfieldCount {
 pub struct FitMessageMesgCapabilities {
     header: FitRecordHeader,
     definition_message: Arc<FitDefinitionMessage>,
-    developer_fields: Vec<FitFieldDeveloperData>,
+    pub developer_fields: Vec<FitFieldDeveloperData>,
     unknown_fields: BTreeMap<u8, FitBaseValue>,
     pub raw_bytes: Vec<u8>,
     pub subfield_field_numbers: Vec<u8>,
@@ -43916,7 +43916,7 @@ impl FitRecord for FitMessageMesgCapabilities {
 pub struct FitMessageMetZone {
     header: FitRecordHeader,
     definition_message: Arc<FitDefinitionMessage>,
-    developer_fields: Vec<FitFieldDeveloperData>,
+    pub developer_fields: Vec<FitFieldDeveloperData>,
     unknown_fields: BTreeMap<u8, FitBaseValue>,
     pub raw_bytes: Vec<u8>,
     pub subfield_field_numbers: Vec<u8>,
@@ -44217,7 +44217,7 @@ impl FitMessageMonitoringSubfieldCycles {
 pub struct FitMessageMonitoring {
     header: FitRecordHeader,
     definition_message: Arc<FitDefinitionMessage>,
-    developer_fields: Vec<FitFieldDeveloperData>,
+    pub developer_fields: Vec<FitFieldDeveloperData>,
     unknown_fields: BTreeMap<u8, FitBaseValue>,
     pub raw_bytes: Vec<u8>,
     pub subfield_field_numbers: Vec<u8>,
@@ -44682,7 +44682,7 @@ impl FitRecord for FitMessageMonitoring {
 pub struct FitMessageMonitoringHrData {
     header: FitRecordHeader,
     definition_message: Arc<FitDefinitionMessage>,
-    developer_fields: Vec<FitFieldDeveloperData>,
+    pub developer_fields: Vec<FitFieldDeveloperData>,
     unknown_fields: BTreeMap<u8, FitBaseValue>,
     pub raw_bytes: Vec<u8>,
     pub subfield_field_numbers: Vec<u8>,
@@ -44916,7 +44916,7 @@ impl FitRecord for FitMessageMonitoringHrData {
 pub struct FitMessageMonitoringInfo {
     header: FitRecordHeader,
     definition_message: Arc<FitDefinitionMessage>,
-    developer_fields: Vec<FitFieldDeveloperData>,
+    pub developer_fields: Vec<FitFieldDeveloperData>,
     unknown_fields: BTreeMap<u8, FitBaseValue>,
     pub raw_bytes: Vec<u8>,
     pub subfield_field_numbers: Vec<u8>,
@@ -45171,7 +45171,7 @@ impl FitRecord for FitMessageMonitoringInfo {
 pub struct FitMessageNapEvent {
     header: FitRecordHeader,
     definition_message: Arc<FitDefinitionMessage>,
-    developer_fields: Vec<FitFieldDeveloperData>,
+    pub developer_fields: Vec<FitFieldDeveloperData>,
     unknown_fields: BTreeMap<u8, FitBaseValue>,
     pub raw_bytes: Vec<u8>,
     pub subfield_field_numbers: Vec<u8>,
@@ -45454,7 +45454,7 @@ impl FitRecord for FitMessageNapEvent {
 pub struct FitMessageNmeaSentence {
     header: FitRecordHeader,
     definition_message: Arc<FitDefinitionMessage>,
-    developer_fields: Vec<FitFieldDeveloperData>,
+    pub developer_fields: Vec<FitFieldDeveloperData>,
     unknown_fields: BTreeMap<u8, FitBaseValue>,
     pub raw_bytes: Vec<u8>,
     pub subfield_field_numbers: Vec<u8>,
@@ -45688,7 +45688,7 @@ impl FitRecord for FitMessageNmeaSentence {
 pub struct FitMessageObdiiData {
     header: FitRecordHeader,
     definition_message: Arc<FitDefinitionMessage>,
-    developer_fields: Vec<FitFieldDeveloperData>,
+    pub developer_fields: Vec<FitFieldDeveloperData>,
     unknown_fields: BTreeMap<u8, FitBaseValue>,
     pub raw_bytes: Vec<u8>,
     pub subfield_field_numbers: Vec<u8>,
@@ -45964,7 +45964,7 @@ impl FitRecord for FitMessageObdiiData {
 pub struct FitMessageOhrSettings {
     header: FitRecordHeader,
     definition_message: Arc<FitDefinitionMessage>,
-    developer_fields: Vec<FitFieldDeveloperData>,
+    pub developer_fields: Vec<FitFieldDeveloperData>,
     unknown_fields: BTreeMap<u8, FitBaseValue>,
     pub raw_bytes: Vec<u8>,
     pub subfield_field_numbers: Vec<u8>,
@@ -46229,7 +46229,7 @@ impl FitMessageOneDSensorCalibrationSubfieldCalibrationFactor {
 pub struct FitMessageOneDSensorCalibration {
     header: FitRecordHeader,
     definition_message: Arc<FitDefinitionMessage>,
-    developer_fields: Vec<FitFieldDeveloperData>,
+    pub developer_fields: Vec<FitFieldDeveloperData>,
     unknown_fields: BTreeMap<u8, FitBaseValue>,
     pub raw_bytes: Vec<u8>,
     pub subfield_field_numbers: Vec<u8>,
@@ -46526,7 +46526,7 @@ impl FitRecord for FitMessageOneDSensorCalibration {
 pub struct FitMessagePowerZone {
     header: FitRecordHeader,
     definition_message: Arc<FitDefinitionMessage>,
-    developer_fields: Vec<FitFieldDeveloperData>,
+    pub developer_fields: Vec<FitFieldDeveloperData>,
     unknown_fields: BTreeMap<u8, FitBaseValue>,
     pub raw_bytes: Vec<u8>,
     pub subfield_field_numbers: Vec<u8>,
@@ -46748,7 +46748,7 @@ impl FitRecord for FitMessagePowerZone {
 pub struct FitMessageRawBbi {
     header: FitRecordHeader,
     definition_message: Arc<FitDefinitionMessage>,
-    developer_fields: Vec<FitFieldDeveloperData>,
+    pub developer_fields: Vec<FitFieldDeveloperData>,
     unknown_fields: BTreeMap<u8, FitBaseValue>,
     pub raw_bytes: Vec<u8>,
     pub subfield_field_numbers: Vec<u8>,
@@ -47003,7 +47003,7 @@ impl FitRecord for FitMessageRawBbi {
 pub struct FitMessageRecord {
     header: FitRecordHeader,
     definition_message: Arc<FitDefinitionMessage>,
-    developer_fields: Vec<FitFieldDeveloperData>,
+    pub developer_fields: Vec<FitFieldDeveloperData>,
     unknown_fields: BTreeMap<u8, FitBaseValue>,
     pub raw_bytes: Vec<u8>,
     pub subfield_field_numbers: Vec<u8>,
@@ -47804,7 +47804,7 @@ impl FitRecord for FitMessageRecord {
 pub struct FitMessageRespirationRate {
     header: FitRecordHeader,
     definition_message: Arc<FitDefinitionMessage>,
-    developer_fields: Vec<FitFieldDeveloperData>,
+    pub developer_fields: Vec<FitFieldDeveloperData>,
     unknown_fields: BTreeMap<u8, FitBaseValue>,
     pub raw_bytes: Vec<u8>,
     pub subfield_field_numbers: Vec<u8>,
@@ -48114,7 +48114,7 @@ impl FitMessageScheduleSubfieldProduct {
 pub struct FitMessageSchedule {
     header: FitRecordHeader,
     definition_message: Arc<FitDefinitionMessage>,
-    developer_fields: Vec<FitFieldDeveloperData>,
+    pub developer_fields: Vec<FitFieldDeveloperData>,
     unknown_fields: BTreeMap<u8, FitBaseValue>,
     pub raw_bytes: Vec<u8>,
     pub subfield_field_numbers: Vec<u8>,
@@ -48406,7 +48406,7 @@ impl FitRecord for FitMessageSchedule {
 pub struct FitMessageSdmProfile {
     header: FitRecordHeader,
     definition_message: Arc<FitDefinitionMessage>,
-    developer_fields: Vec<FitFieldDeveloperData>,
+    pub developer_fields: Vec<FitFieldDeveloperData>,
     unknown_fields: BTreeMap<u8, FitBaseValue>,
     pub raw_bytes: Vec<u8>,
     pub subfield_field_numbers: Vec<u8>,
@@ -48663,7 +48663,7 @@ impl FitRecord for FitMessageSdmProfile {
 pub struct FitMessageSegmentFile {
     header: FitRecordHeader,
     definition_message: Arc<FitDefinitionMessage>,
-    developer_fields: Vec<FitFieldDeveloperData>,
+    pub developer_fields: Vec<FitFieldDeveloperData>,
     unknown_fields: BTreeMap<u8, FitBaseValue>,
     pub raw_bytes: Vec<u8>,
     pub subfield_field_numbers: Vec<u8>,
@@ -48927,7 +48927,7 @@ impl FitRecord for FitMessageSegmentFile {
 pub struct FitMessageSegmentId {
     header: FitRecordHeader,
     definition_message: Arc<FitDefinitionMessage>,
-    developer_fields: Vec<FitFieldDeveloperData>,
+    pub developer_fields: Vec<FitFieldDeveloperData>,
     unknown_fields: BTreeMap<u8, FitBaseValue>,
     pub raw_bytes: Vec<u8>,
     pub subfield_field_numbers: Vec<u8>,
@@ -49229,7 +49229,7 @@ impl FitMessageSegmentLapSubfieldTotalCycles {
 pub struct FitMessageSegmentLap {
     header: FitRecordHeader,
     definition_message: Arc<FitDefinitionMessage>,
-    developer_fields: Vec<FitFieldDeveloperData>,
+    pub developer_fields: Vec<FitFieldDeveloperData>,
     unknown_fields: BTreeMap<u8, FitBaseValue>,
     pub raw_bytes: Vec<u8>,
     pub subfield_field_numbers: Vec<u8>,
@@ -50149,7 +50149,7 @@ impl FitRecord for FitMessageSegmentLap {
 pub struct FitMessageSegmentLeaderboardEntry {
     header: FitRecordHeader,
     definition_message: Arc<FitDefinitionMessage>,
-    developer_fields: Vec<FitFieldDeveloperData>,
+    pub developer_fields: Vec<FitFieldDeveloperData>,
     unknown_fields: BTreeMap<u8, FitBaseValue>,
     pub raw_bytes: Vec<u8>,
     pub subfield_field_numbers: Vec<u8>,
@@ -50399,7 +50399,7 @@ impl FitRecord for FitMessageSegmentLeaderboardEntry {
 pub struct FitMessageSegmentPoint {
     header: FitRecordHeader,
     definition_message: Arc<FitDefinitionMessage>,
-    developer_fields: Vec<FitFieldDeveloperData>,
+    pub developer_fields: Vec<FitFieldDeveloperData>,
     unknown_fields: BTreeMap<u8, FitBaseValue>,
     pub raw_bytes: Vec<u8>,
     pub subfield_field_numbers: Vec<u8>,
@@ -50872,7 +50872,7 @@ impl FitMessageSessionSubfieldMaxCadence {
 pub struct FitMessageSession {
     header: FitRecordHeader,
     definition_message: Arc<FitDefinitionMessage>,
-    developer_fields: Vec<FitFieldDeveloperData>,
+    pub developer_fields: Vec<FitFieldDeveloperData>,
     unknown_fields: BTreeMap<u8, FitBaseValue>,
     pub raw_bytes: Vec<u8>,
     pub subfield_field_numbers: Vec<u8>,
@@ -52253,7 +52253,7 @@ impl FitRecord for FitMessageSession {
 pub struct FitMessageSet {
     header: FitRecordHeader,
     definition_message: Arc<FitDefinitionMessage>,
-    developer_fields: Vec<FitFieldDeveloperData>,
+    pub developer_fields: Vec<FitFieldDeveloperData>,
     unknown_fields: BTreeMap<u8, FitBaseValue>,
     pub raw_bytes: Vec<u8>,
     pub subfield_field_numbers: Vec<u8>,
@@ -52543,7 +52543,7 @@ impl FitRecord for FitMessageSet {
 pub struct FitMessageSkinTempOvernight {
     header: FitRecordHeader,
     definition_message: Arc<FitDefinitionMessage>,
-    developer_fields: Vec<FitFieldDeveloperData>,
+    pub developer_fields: Vec<FitFieldDeveloperData>,
     unknown_fields: BTreeMap<u8, FitBaseValue>,
     pub raw_bytes: Vec<u8>,
     pub subfield_field_numbers: Vec<u8>,
@@ -52874,7 +52874,7 @@ impl FitMessageSlaveDeviceSubfieldProduct {
 pub struct FitMessageSlaveDevice {
     header: FitRecordHeader,
     definition_message: Arc<FitDefinitionMessage>,
-    developer_fields: Vec<FitFieldDeveloperData>,
+    pub developer_fields: Vec<FitFieldDeveloperData>,
     unknown_fields: BTreeMap<u8, FitBaseValue>,
     pub raw_bytes: Vec<u8>,
     pub subfield_field_numbers: Vec<u8>,
@@ -53131,7 +53131,7 @@ impl FitRecord for FitMessageSlaveDevice {
 pub struct FitMessageSleepAssessment {
     header: FitRecordHeader,
     definition_message: Arc<FitDefinitionMessage>,
-    developer_fields: Vec<FitFieldDeveloperData>,
+    pub developer_fields: Vec<FitFieldDeveloperData>,
     unknown_fields: BTreeMap<u8, FitBaseValue>,
     pub raw_bytes: Vec<u8>,
     pub subfield_field_numbers: Vec<u8>,
@@ -53430,7 +53430,7 @@ impl FitRecord for FitMessageSleepAssessment {
 pub struct FitMessageSleepDisruptionOvernightSeverity {
     header: FitRecordHeader,
     definition_message: Arc<FitDefinitionMessage>,
-    developer_fields: Vec<FitFieldDeveloperData>,
+    pub developer_fields: Vec<FitFieldDeveloperData>,
     unknown_fields: BTreeMap<u8, FitBaseValue>,
     pub raw_bytes: Vec<u8>,
     pub subfield_field_numbers: Vec<u8>,
@@ -53657,7 +53657,7 @@ impl FitRecord for FitMessageSleepDisruptionOvernightSeverity {
 pub struct FitMessageSleepDisruptionSeverityPeriod {
     header: FitRecordHeader,
     definition_message: Arc<FitDefinitionMessage>,
-    developer_fields: Vec<FitFieldDeveloperData>,
+    pub developer_fields: Vec<FitFieldDeveloperData>,
     unknown_fields: BTreeMap<u8, FitBaseValue>,
     pub raw_bytes: Vec<u8>,
     pub subfield_field_numbers: Vec<u8>,
@@ -53891,7 +53891,7 @@ impl FitRecord for FitMessageSleepDisruptionSeverityPeriod {
 pub struct FitMessageSleepLevel {
     header: FitRecordHeader,
     definition_message: Arc<FitDefinitionMessage>,
-    developer_fields: Vec<FitFieldDeveloperData>,
+    pub developer_fields: Vec<FitFieldDeveloperData>,
     unknown_fields: BTreeMap<u8, FitBaseValue>,
     pub raw_bytes: Vec<u8>,
     pub subfield_field_numbers: Vec<u8>,
@@ -54118,7 +54118,7 @@ impl FitRecord for FitMessageSleepLevel {
 pub struct FitMessageSoftware {
     header: FitRecordHeader,
     definition_message: Arc<FitDefinitionMessage>,
-    developer_fields: Vec<FitFieldDeveloperData>,
+    pub developer_fields: Vec<FitFieldDeveloperData>,
     unknown_fields: BTreeMap<u8, FitBaseValue>,
     pub raw_bytes: Vec<u8>,
     pub subfield_field_numbers: Vec<u8>,
@@ -54340,7 +54340,7 @@ impl FitRecord for FitMessageSoftware {
 pub struct FitMessageSpeedZone {
     header: FitRecordHeader,
     definition_message: Arc<FitDefinitionMessage>,
-    developer_fields: Vec<FitFieldDeveloperData>,
+    pub developer_fields: Vec<FitFieldDeveloperData>,
     unknown_fields: BTreeMap<u8, FitBaseValue>,
     pub raw_bytes: Vec<u8>,
     pub subfield_field_numbers: Vec<u8>,
@@ -54562,7 +54562,7 @@ impl FitRecord for FitMessageSpeedZone {
 pub struct FitMessageSplit {
     header: FitRecordHeader,
     definition_message: Arc<FitDefinitionMessage>,
-    developer_fields: Vec<FitFieldDeveloperData>,
+    pub developer_fields: Vec<FitFieldDeveloperData>,
     unknown_fields: BTreeMap<u8, FitBaseValue>,
     pub raw_bytes: Vec<u8>,
     pub subfield_field_numbers: Vec<u8>,
@@ -54903,7 +54903,7 @@ impl FitRecord for FitMessageSplit {
 pub struct FitMessageSplitSummary {
     header: FitRecordHeader,
     definition_message: Arc<FitDefinitionMessage>,
-    developer_fields: Vec<FitFieldDeveloperData>,
+    pub developer_fields: Vec<FitFieldDeveloperData>,
     unknown_fields: BTreeMap<u8, FitBaseValue>,
     pub raw_bytes: Vec<u8>,
     pub subfield_field_numbers: Vec<u8>,
@@ -55209,7 +55209,7 @@ impl FitRecord for FitMessageSplitSummary {
 pub struct FitMessageSpo2Data {
     header: FitRecordHeader,
     definition_message: Arc<FitDefinitionMessage>,
-    developer_fields: Vec<FitFieldDeveloperData>,
+    pub developer_fields: Vec<FitFieldDeveloperData>,
     unknown_fields: BTreeMap<u8, FitBaseValue>,
     pub raw_bytes: Vec<u8>,
     pub subfield_field_numbers: Vec<u8>,
@@ -55450,7 +55450,7 @@ impl FitRecord for FitMessageSpo2Data {
 pub struct FitMessageSport {
     header: FitRecordHeader,
     definition_message: Arc<FitDefinitionMessage>,
-    developer_fields: Vec<FitFieldDeveloperData>,
+    pub developer_fields: Vec<FitFieldDeveloperData>,
     unknown_fields: BTreeMap<u8, FitBaseValue>,
     pub raw_bytes: Vec<u8>,
     pub subfield_field_numbers: Vec<u8>,
@@ -55672,7 +55672,7 @@ impl FitRecord for FitMessageSport {
 pub struct FitMessageStressLevel {
     header: FitRecordHeader,
     definition_message: Arc<FitDefinitionMessage>,
-    developer_fields: Vec<FitFieldDeveloperData>,
+    pub developer_fields: Vec<FitFieldDeveloperData>,
     unknown_fields: BTreeMap<u8, FitBaseValue>,
     pub raw_bytes: Vec<u8>,
     pub subfield_field_numbers: Vec<u8>,
@@ -55887,7 +55887,7 @@ impl FitRecord for FitMessageStressLevel {
 pub struct FitMessageTankSummary {
     header: FitRecordHeader,
     definition_message: Arc<FitDefinitionMessage>,
-    developer_fields: Vec<FitFieldDeveloperData>,
+    pub developer_fields: Vec<FitFieldDeveloperData>,
     unknown_fields: BTreeMap<u8, FitBaseValue>,
     pub raw_bytes: Vec<u8>,
     pub subfield_field_numbers: Vec<u8>,
@@ -56135,7 +56135,7 @@ impl FitRecord for FitMessageTankSummary {
 pub struct FitMessageTankUpdate {
     header: FitRecordHeader,
     definition_message: Arc<FitDefinitionMessage>,
-    developer_fields: Vec<FitFieldDeveloperData>,
+    pub developer_fields: Vec<FitFieldDeveloperData>,
     unknown_fields: BTreeMap<u8, FitBaseValue>,
     pub raw_bytes: Vec<u8>,
     pub subfield_field_numbers: Vec<u8>,
@@ -56419,7 +56419,7 @@ impl FitMessageThreeDSensorCalibrationSubfieldCalibrationFactor {
 pub struct FitMessageThreeDSensorCalibration {
     header: FitRecordHeader,
     definition_message: Arc<FitDefinitionMessage>,
-    developer_fields: Vec<FitFieldDeveloperData>,
+    pub developer_fields: Vec<FitFieldDeveloperData>,
     unknown_fields: BTreeMap<u8, FitBaseValue>,
     pub raw_bytes: Vec<u8>,
     pub subfield_field_numbers: Vec<u8>,
@@ -56723,7 +56723,7 @@ impl FitRecord for FitMessageThreeDSensorCalibration {
 pub struct FitMessageTimeInZone {
     header: FitRecordHeader,
     definition_message: Arc<FitDefinitionMessage>,
-    developer_fields: Vec<FitFieldDeveloperData>,
+    pub developer_fields: Vec<FitFieldDeveloperData>,
     unknown_fields: BTreeMap<u8, FitBaseValue>,
     pub raw_bytes: Vec<u8>,
     pub subfield_field_numbers: Vec<u8>,
@@ -57055,7 +57055,7 @@ impl FitRecord for FitMessageTimeInZone {
 pub struct FitMessageTimestampCorrelation {
     header: FitRecordHeader,
     definition_message: Arc<FitDefinitionMessage>,
-    developer_fields: Vec<FitFieldDeveloperData>,
+    pub developer_fields: Vec<FitFieldDeveloperData>,
     unknown_fields: BTreeMap<u8, FitBaseValue>,
     pub raw_bytes: Vec<u8>,
     pub subfield_field_numbers: Vec<u8>,
@@ -57317,7 +57317,7 @@ impl FitRecord for FitMessageTimestampCorrelation {
 pub struct FitMessageTotals {
     header: FitRecordHeader,
     definition_message: Arc<FitDefinitionMessage>,
-    developer_fields: Vec<FitFieldDeveloperData>,
+    pub developer_fields: Vec<FitFieldDeveloperData>,
     unknown_fields: BTreeMap<u8, FitBaseValue>,
     pub raw_bytes: Vec<u8>,
     pub subfield_field_numbers: Vec<u8>,
@@ -57683,7 +57683,7 @@ impl FitMessageTrainingFileSubfieldProduct {
 pub struct FitMessageTrainingFile {
     header: FitRecordHeader,
     definition_message: Arc<FitDefinitionMessage>,
-    developer_fields: Vec<FitFieldDeveloperData>,
+    pub developer_fields: Vec<FitFieldDeveloperData>,
     unknown_fields: BTreeMap<u8, FitBaseValue>,
     pub raw_bytes: Vec<u8>,
     pub subfield_field_numbers: Vec<u8>,
@@ -57980,7 +57980,7 @@ impl FitRecord for FitMessageTrainingFile {
 pub struct FitMessageTrainingSettings {
     header: FitRecordHeader,
     definition_message: Arc<FitDefinitionMessage>,
-    developer_fields: Vec<FitFieldDeveloperData>,
+    pub developer_fields: Vec<FitFieldDeveloperData>,
     unknown_fields: BTreeMap<u8, FitBaseValue>,
     pub raw_bytes: Vec<u8>,
     pub subfield_field_numbers: Vec<u8>,
@@ -58209,7 +58209,7 @@ impl FitRecord for FitMessageTrainingSettings {
 pub struct FitMessageUserProfile {
     header: FitRecordHeader,
     definition_message: Arc<FitDefinitionMessage>,
-    developer_fields: Vec<FitFieldDeveloperData>,
+    pub developer_fields: Vec<FitFieldDeveloperData>,
     unknown_fields: BTreeMap<u8, FitBaseValue>,
     pub raw_bytes: Vec<u8>,
     pub subfield_field_numbers: Vec<u8>,
@@ -58613,7 +58613,7 @@ impl FitRecord for FitMessageUserProfile {
 pub struct FitMessageVideo {
     header: FitRecordHeader,
     definition_message: Arc<FitDefinitionMessage>,
-    developer_fields: Vec<FitFieldDeveloperData>,
+    pub developer_fields: Vec<FitFieldDeveloperData>,
     unknown_fields: BTreeMap<u8, FitBaseValue>,
     pub raw_bytes: Vec<u8>,
     pub subfield_field_numbers: Vec<u8>,
@@ -58835,7 +58835,7 @@ impl FitRecord for FitMessageVideo {
 pub struct FitMessageVideoClip {
     header: FitRecordHeader,
     definition_message: Arc<FitDefinitionMessage>,
-    developer_fields: Vec<FitFieldDeveloperData>,
+    pub developer_fields: Vec<FitFieldDeveloperData>,
     unknown_fields: BTreeMap<u8, FitBaseValue>,
     pub raw_bytes: Vec<u8>,
     pub subfield_field_numbers: Vec<u8>,
@@ -59085,7 +59085,7 @@ impl FitRecord for FitMessageVideoClip {
 pub struct FitMessageVideoDescription {
     header: FitRecordHeader,
     definition_message: Arc<FitDefinitionMessage>,
-    developer_fields: Vec<FitFieldDeveloperData>,
+    pub developer_fields: Vec<FitFieldDeveloperData>,
     unknown_fields: BTreeMap<u8, FitBaseValue>,
     pub raw_bytes: Vec<u8>,
     pub subfield_field_numbers: Vec<u8>,
@@ -59307,7 +59307,7 @@ impl FitRecord for FitMessageVideoDescription {
 pub struct FitMessageVideoFrame {
     header: FitRecordHeader,
     definition_message: Arc<FitDefinitionMessage>,
-    developer_fields: Vec<FitFieldDeveloperData>,
+    pub developer_fields: Vec<FitFieldDeveloperData>,
     unknown_fields: BTreeMap<u8, FitBaseValue>,
     pub raw_bytes: Vec<u8>,
     pub subfield_field_numbers: Vec<u8>,
@@ -59541,7 +59541,7 @@ impl FitRecord for FitMessageVideoFrame {
 pub struct FitMessageVideoTitle {
     header: FitRecordHeader,
     definition_message: Arc<FitDefinitionMessage>,
-    developer_fields: Vec<FitFieldDeveloperData>,
+    pub developer_fields: Vec<FitFieldDeveloperData>,
     unknown_fields: BTreeMap<u8, FitBaseValue>,
     pub raw_bytes: Vec<u8>,
     pub subfield_field_numbers: Vec<u8>,
@@ -59813,7 +59813,7 @@ impl FitMessageWatchfaceSettingsSubfieldLayout {
 pub struct FitMessageWatchfaceSettings {
     header: FitRecordHeader,
     definition_message: Arc<FitDefinitionMessage>,
-    developer_fields: Vec<FitFieldDeveloperData>,
+    pub developer_fields: Vec<FitFieldDeveloperData>,
     unknown_fields: BTreeMap<u8, FitBaseValue>,
     pub raw_bytes: Vec<u8>,
     pub subfield_field_numbers: Vec<u8>,
@@ -60077,7 +60077,7 @@ impl FitRecord for FitMessageWatchfaceSettings {
 pub struct FitMessageWeatherAlert {
     header: FitRecordHeader,
     definition_message: Arc<FitDefinitionMessage>,
-    developer_fields: Vec<FitFieldDeveloperData>,
+    pub developer_fields: Vec<FitFieldDeveloperData>,
     unknown_fields: BTreeMap<u8, FitBaseValue>,
     pub raw_bytes: Vec<u8>,
     pub subfield_field_numbers: Vec<u8>,
@@ -60332,7 +60332,7 @@ impl FitRecord for FitMessageWeatherAlert {
 pub struct FitMessageWeatherConditions {
     header: FitRecordHeader,
     definition_message: Arc<FitDefinitionMessage>,
-    developer_fields: Vec<FitFieldDeveloperData>,
+    pub developer_fields: Vec<FitFieldDeveloperData>,
     unknown_fields: BTreeMap<u8, FitBaseValue>,
     pub raw_bytes: Vec<u8>,
     pub subfield_field_numbers: Vec<u8>,
@@ -60657,7 +60657,7 @@ impl FitRecord for FitMessageWeatherConditions {
 pub struct FitMessageWeightScale {
     header: FitRecordHeader,
     definition_message: Arc<FitDefinitionMessage>,
-    developer_fields: Vec<FitFieldDeveloperData>,
+    pub developer_fields: Vec<FitFieldDeveloperData>,
     unknown_fields: BTreeMap<u8, FitBaseValue>,
     pub raw_bytes: Vec<u8>,
     pub subfield_field_numbers: Vec<u8>,
@@ -60968,7 +60968,7 @@ impl FitRecord for FitMessageWeightScale {
 pub struct FitMessageWorkout {
     header: FitRecordHeader,
     definition_message: Arc<FitDefinitionMessage>,
-    developer_fields: Vec<FitFieldDeveloperData>,
+    pub developer_fields: Vec<FitFieldDeveloperData>,
     unknown_fields: BTreeMap<u8, FitBaseValue>,
     pub raw_bytes: Vec<u8>,
     pub subfield_field_numbers: Vec<u8>,
@@ -61232,7 +61232,7 @@ impl FitRecord for FitMessageWorkout {
 pub struct FitMessageWorkoutSession {
     header: FitRecordHeader,
     definition_message: Arc<FitDefinitionMessage>,
-    developer_fields: Vec<FitFieldDeveloperData>,
+    pub developer_fields: Vec<FitFieldDeveloperData>,
     unknown_fields: BTreeMap<u8, FitBaseValue>,
     pub raw_bytes: Vec<u8>,
     pub subfield_field_numbers: Vec<u8>,
@@ -62271,7 +62271,7 @@ impl FitMessageWorkoutStepSubfieldSecondaryCustomTargetValueHigh {
 pub struct FitMessageWorkoutStep {
     header: FitRecordHeader,
     definition_message: Arc<FitDefinitionMessage>,
-    developer_fields: Vec<FitFieldDeveloperData>,
+    pub developer_fields: Vec<FitFieldDeveloperData>,
     unknown_fields: BTreeMap<u8, FitBaseValue>,
     pub raw_bytes: Vec<u8>,
     pub subfield_field_numbers: Vec<u8>,
@@ -62707,7 +62707,7 @@ impl FitRecord for FitMessageWorkoutStep {
 pub struct FitMessageZonesTarget {
     header: FitRecordHeader,
     definition_message: Arc<FitDefinitionMessage>,
-    developer_fields: Vec<FitFieldDeveloperData>,
+    pub developer_fields: Vec<FitFieldDeveloperData>,
     unknown_fields: BTreeMap<u8, FitBaseValue>,
     pub raw_bytes: Vec<u8>,
     pub subfield_field_numbers: Vec<u8>,

@@ -410,16 +410,22 @@ macro_rules! fmt_developer_fields {
     ($s:ident, $f:ident) => {
         if $s.developer_fields.len() > 0 {
             for developer_field in &$s.developer_fields {
+                // Real files declare developer fields with empty name and unit
+                // arrays, so these must not be indexed blindly.
                 let field_names = &developer_field.field_description.field_name;
-                let name = &field_names.get_vec()?[0];
+                let name = match field_names.get_vec()?.first() {
+                    Some(n) => format!("{}", n),
+                    None => "<unnamed>".to_string(),
+                };
                 let field_units = &developer_field.field_description.units;
-                let units = &field_units.get_vec()?[0];
+                let units = match field_units.get_vec()?.first() {
+                    Some(u) => format!("{}", u),
+                    None => String::new(),
+                };
                 writeln!(
                     $f,
                     "  {:>28}: {} [{}]",
-                    format!("{}", name),
-                    developer_field.value,
-                    units
+                    name, developer_field.value, units
                 )?;
             }
         }

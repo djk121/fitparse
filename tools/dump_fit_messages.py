@@ -489,7 +489,7 @@ class Message(object):
 pub struct {{ message_name }} {
     header: FitRecordHeader,
     definition_message: Arc<FitDefinitionMessage>,
-    developer_fields: Vec<FitFieldDeveloperData>,
+    pub developer_fields: Vec<FitFieldDeveloperData>,
     unknown_fields: BTreeMap<u8, FitBaseValue>,
     pub raw_bytes: Vec<u8>,
     pub subfield_field_numbers: Vec<u8>,
