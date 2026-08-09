@@ -104,6 +104,18 @@ pub enum FitParseError {
     InvalidFitBaseTypeParse,
     #[error("fit file too large, max_allowed: {0}, attempted: {1}")]
     FitFileTooLarge(usize, usize),
+    #[error("io error reading {what}: {source}")]
+    FitFileIo {
+        what: &'static str,
+        #[source]
+        source: std::io::Error,
+    },
+    #[error("fit file header truncated: expected {expected} bytes, got {got}")]
+    FitFileHeaderTruncated { expected: usize, got: usize },
+    #[error("unable to parse fit file header: {0}")]
+    FitFileBadHeader(String),
+    #[error("fit file record data truncated: expected {expected} bytes, got {got}")]
+    FitFileTruncated { expected: usize, got: usize },
     #[error("Error parsing timestamps in Hr message")]
     HrMessageTimestamp,
     #[error("Field: Manufacture Range Min")]
@@ -293,6 +305,26 @@ pub(crate) fn invalid_fit_base_type_parse() -> FitParseError {
 #[allow(dead_code)]
 pub(crate) fn fit_file_too_large(max_allowed: usize, attempted: usize) -> FitParseError {
     FitParseError::FitFileTooLarge(max_allowed, attempted)
+}
+
+#[allow(dead_code)]
+pub(crate) fn fit_file_io(what: &'static str, source: std::io::Error) -> FitParseError {
+    FitParseError::FitFileIo { what, source }
+}
+
+#[allow(dead_code)]
+pub(crate) fn fit_file_header_truncated(expected: usize, got: usize) -> FitParseError {
+    FitParseError::FitFileHeaderTruncated { expected, got }
+}
+
+#[allow(dead_code)]
+pub(crate) fn fit_file_bad_header<T: AsRef<str>>(e: T) -> FitParseError {
+    FitParseError::FitFileBadHeader(e.as_ref().to_string())
+}
+
+#[allow(dead_code)]
+pub(crate) fn fit_file_truncated(expected: usize, got: usize) -> FitParseError {
+    FitParseError::FitFileTruncated { expected, got }
 }
 
 #[allow(dead_code)]
