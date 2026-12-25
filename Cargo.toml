@@ -12,14 +12,23 @@ keywords = ["FIT"]
 include = [
   "Cargo.toml",
   "src/*.rs",
+  "src/bin/*.rs",
   "tests/*.rs",
-  "bin/*.rs",
   "tools/*.py",
   "Pipfile",
 ]
 
 [profile.release]
-debug = true
+# Line tables are enough for a readable backtrace out of fitparse.
+debug = "line-tables-only"
+
+# Debug-build parsing of large FIT corpora is unusably slow without this.
+[profile.dev.package."*"]
+opt-level = 2
+
+# running_metadata (the running corpus explorer, a sibling repo) consumes
+# fitparse as a path dependency in its own workspace.
+[workspace]
 
 [dependencies]
 nom = "7.1.3"
